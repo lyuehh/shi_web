@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Library } from '../data/client'
 import { categoryLabel, typeName, type Detail, type Preferences } from '../data/types'
 import { Icon } from './Icon'
+import { PinyinStatus, PinyinText, usePinyin } from './PinyinText'
 import s from '../App.module.css'
 
 export function Reader({ library, id, favorite, favoriteBusy, storageReady, preferences, onFavorite, onAuthor, onCategory, onMessage }: {
@@ -15,6 +16,7 @@ export function Reader({ library, id, favorite, favoriteBusy, storageReady, pref
   const [retry, setRetry] = useState(0)
   const body = useRef<HTMLDivElement>(null)
   const summary = library.byId.get(id)
+  const pinyin = usePinyin(preferences.showPinyin)
   useEffect(() => {
     let alive = true
     setDetail(undefined)
@@ -44,10 +46,11 @@ export function Reader({ library, id, favorite, favoriteBusy, storageReady, pref
   return <div className={s.readerScroll} ref={body} data-testid="reader-scroll" style={{ '--reading-size': `${preferences.fontSize}px`, '--reading-height': preferences.lineHeight } as CSSProperties}>
     <article className={s.article} key={id}>
       <div className={s.articleMeta}><span>{summary.dynasty || '朝代未标注'} <i/> {typeName(summary.type)}</span><div className={s.articleActions}><button onClick={copy} title="复制原文"><Icon name="copy"/><span>复制</span></button><button className={favorite ? s.saved : ''} disabled={favoriteBusy || !storageReady} onClick={onFavorite} aria-label={favorite ? '取消收藏' : '收藏作品'} aria-pressed={favorite}><Icon name={favorite ? 'check' : 'bookmark'}/><span>{favorite ? '已收藏' : '收藏'}</span></button></div></div>
-      <header className={s.poemHeading}><div className={s.smallRule}/><h1>{summary.name}</h1><button onClick={() => onAuthor(summary.authorId)}>{summary.author || '佚名'}<span>〔{summary.dynasty || '未标注'}〕</span></button></header>
-      {detail.foreword.trim() && <p className={s.foreword}>{detail.foreword}</p>}
+      <header className={s.poemHeading}><div className={s.smallRule}/><h1 aria-label={summary.name}><PinyinText text={summary.name} convert={pinyin.convert}/></h1><button onClick={() => onAuthor(summary.authorId)}>{summary.author || '佚名'}<span>〔{summary.dynasty || '未标注'}〕</span></button></header>
+      <PinyinStatus loading={pinyin.loading} error={pinyin.error}/>
+      {detail.foreword.trim() && <p className={s.foreword}><PinyinText text={detail.foreword} convert={pinyin.convert}/></p>}
       <div className={`${s.poem} ${detail.layout === 'center' ? s.poemCentered : ''} ${detail.layout === 'indent' ? s.poemIndented : ''}`} data-testid="poem">
-        {detail.content.replace(/\r\n/g, '\n').split('\n').map((line, i) => <p key={i}>{detail.layout === 'indent' ? line.trimStart() || '\u00a0' : line || '\u00a0'}</p>)}
+        {detail.content.replace(/\r\n/g, '\n').split('\n').map((line, i) => <p key={i}><PinyinText text={detail.layout === 'indent' ? line.trimStart() || '\u00a0' : line || '\u00a0'} convert={pinyin.convert}/></p>)}
       </div>
       <div className={s.poemEnd}><span/><Icon name="leaf" size={17}/><span/></div>
       {!!categories.length && <div className={s.articleTags}>{categories.map((c) => <button key={c.id} onClick={() => onCategory(c.library, c.name)}>{categoryLabel(c)}</button>)}</div>}

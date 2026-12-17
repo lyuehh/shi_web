@@ -46,4 +46,15 @@ describe('本地收藏和备份', () => {
     expect(validatePreferences({ ...defaultPreferences, extra: 'ignored' })).toEqual(defaultPreferences)
     expect(() => validatePreferences({ ...defaultPreferences, lineHeight: NaN })).toThrow()
   })
+  it('旧设置和备份缺少拼音选项时默认关闭，其他设置保留', () => {
+    const legacy = { schema: 1, theme: 'dark', fontSize: 28, lineHeight: 2.5 }
+    expect(validatePreferences(legacy)).toEqual({ ...legacy, showPinyin: false })
+    expect(parseBackup(JSON.stringify({ ...backup(), preferences: legacy }), library, ids).preferences)
+      .toEqual({ ...legacy, showPinyin: false })
+    const preferences = { ...defaultPreferences, showPinyin: true }
+    expect(parseBackup(JSON.stringify({ ...backup(), preferences }), library, ids).preferences).toEqual(preferences)
+  })
+  it.each(['true', 1, null, {}, []])('拒绝非布尔拼音选项 %j', (showPinyin) => {
+    expect(() => validatePreferences({ ...defaultPreferences, showPinyin })).toThrow()
+  })
 })

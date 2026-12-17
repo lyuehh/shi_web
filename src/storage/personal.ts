@@ -11,14 +11,16 @@ const database = () => openDB<PersonalDB>('shi-personal', 1, {
   },
   blocking(_current, _blocked, event) { (event.target as IDBDatabase).close() },
 })
-export const defaultPreferences: Preferences = { schema: 1, theme: 'system', fontSize: 24, lineHeight: 2.1 }
+export const defaultPreferences: Preferences = { schema: 1, theme: 'system', fontSize: 24, lineHeight: 2.1, showPinyin: false }
 export function validatePreferences(value: unknown): Preferences {
   if (!value || typeof value !== 'object') throw new Error('阅读设置格式无效')
   const p = value as Preferences
   if (p.schema !== 1 || !['light', 'dark', 'system'].includes(p.theme) ||
     !Number.isFinite(p.fontSize) || p.fontSize < 16 || p.fontSize > 36 ||
-    !Number.isFinite(p.lineHeight) || p.lineHeight < 1.4 || p.lineHeight > 3) throw new Error('阅读设置版本或范围无效')
-  return { schema: 1, theme: p.theme, fontSize: p.fontSize, lineHeight: p.lineHeight }
+    !Number.isFinite(p.lineHeight) || p.lineHeight < 1.4 || p.lineHeight > 3 ||
+    (p.showPinyin !== undefined && typeof p.showPinyin !== 'boolean')) throw new Error('阅读设置版本或范围无效')
+  // Schema 1 backups made before phonetic annotations default to plain text.
+  return { schema: 1, theme: p.theme, fontSize: p.fontSize, lineHeight: p.lineHeight, showPinyin: p.showPinyin ?? false }
 }
 export function readPreferences(): Preferences {
   const raw = localStorage.getItem('shi-reading')

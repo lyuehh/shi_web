@@ -87,6 +87,8 @@
 .poemCentered { text-align: center; }
 .poemCentered p { text-wrap: balance; }
 .poemIndented p { text-indent: 2em; }
+.pinyinRuby { ruby-align: center; ruby-position: over; text-indent: 0; }
+.pinyinRuby rt { font: .48em/1.2 -apple-system, "PingFang SC", sans-serif; letter-spacing: 0; color: var(--muted); user-select: none; }
 .foreword { font: 14px/1.9 var(--serif); white-space: pre-wrap; color: var(--muted); margin: 18px 0; }
 .poemEnd { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--accent); opacity: .45; margin: 30px 0; }
 .poemEnd span { width: 43px; height: 1px; background: var(--line); }
@@ -135,6 +137,8 @@
 .themeOptions button { display: flex; gap: 7px; justify-content: center; align-items: center; flex: 1; padding: 12px 5px; border: 1px solid var(--line); font-size: 11px; }
 .themeOptions .themeActive { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .settings input[type="range"] { width: 100%; accent-color: var(--accent); }
+.pinyinSetting { display: flex; align-items: center; justify-content: space-between; font-size: 12px; margin-top: 22px; cursor: pointer; }
+.pinyinSetting input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
 .readingPreview { text-align: center; font-family: var(--serif); margin-top: 20px; padding: 20px 8px; background: var(--surface); border-radius: 5px; }
 .backupSection { border-top: 1px solid var(--line); margin-top: 25px; padding-top: 10px; }
 .backupSection h3 { font: 16px var(--serif); }

@@ -45,7 +45,7 @@ export interface Filter {
   favorites: boolean
 }
 export interface Favorite { library: string; id: number; createdAt: number }
-export interface Preferences { schema: 1; theme: 'light' | 'dark' | 'system'; fontSize: number; lineHeight: number }
+export interface Preferences { schema: 1; theme: 'light' | 'dark' | 'system'; fontSize: number; lineHeight: number; showPinyin: boolean }
 export const libraryOrder = ['分类', '教材', '诗集', '节日', '节气', '词牌', '未归类集合']
 export const emptyFilter = (): Filter => ({ query: '', groups: {}, authorId: 0, dynasty: '', type: '', favorites: false })
 export const typeName = (type: string) => ({ shi: '诗', ci: '词', qu: '曲', fu: '赋', wen: '文' }[type] || type || '未标注')
