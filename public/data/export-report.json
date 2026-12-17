@@ -1,0 +1,40 @@
+{
+  "sourceHash": "c2bc5d89b892089e92c2f35840c89b6cd925fdb4eb8350ddaa9b92dc0ddddad8",
+  "totals": {
+    "catalog": {
+      "files": 1,
+      "bytes": 279148,
+      "gzip": 81534,
+      "brotli": 71766,
+      "maxShard": 279148
+    },
+    "summaries": {
+      "files": 1,
+      "bytes": 3431781,
+      "gzip": 1377659,
+      "brotli": 1199612,
+      "maxShard": 3431781
+    },
+    "works": {
+      "files": 100,
+      "bytes": 51346950,
+      "gzip": 22334987,
+      "brotli": 20544312,
+      "maxShard": 524094
+    },
+    "authors": {
+      "files": 6,
+      "bytes": 669941,
+      "gzip": 317843,
+      "brotli": 296657,
+      "maxShard": 131056
+    },
+    "search": {
+      "files": 38,
+      "bytes": 19398738,
+      "gzip": 8654265,
+      "brotli": 8024170,
+      "maxShard": 524198
+    }
+  }
+}
