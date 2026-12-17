@@ -9,6 +9,7 @@ import { useSearch } from './workers/useSearch'
 import { Filters } from './components/Filters'
 import { Reader } from './components/Reader'
 import { Settings } from './components/Settings'
+import { SearchInput } from './components/SearchInput'
 import { Icon } from './components/Icon'
 import s from './App.module.css'
 
@@ -166,7 +167,7 @@ function Bookroom({ library }: { library: Library }) {
   return <div className={s.app}>
     <header className={s.header}>
       <a className={s.brand} href="#/" aria-label="拾诗首页"><span className={s.brandSeal}>拾</span><span className={s.brandName}>拾诗<small>一卷诗书，一方天地</small></span></a>
-      <label className={s.mainSearch}><Icon name="search" size={20}/><input aria-label="搜索诗文" placeholder="寻一句诗，一位故人…" value={route.filter.query} onChange={(e) => changeFilter({ ...route.filter, query: e.target.value.slice(0, 500) }, true)}/>{route.filter.query ? <button aria-label="清除搜索" onClick={() => changeFilter({ ...route.filter, query: '' })}><Icon name="close" size={16}/></button> : <span>标题 · 作者 · 正文</span>}</label>
+      <label className={s.mainSearch}><Icon name="search" size={20}/><SearchInput query={route.filter.query} onCommit={(query) => changeFilter({ ...route.filter, query }, true)}/>{route.filter.query ? <button aria-label="清除搜索" onClick={() => changeFilter({ ...route.filter, query: '' })}><Icon name="close" size={16}/></button> : <span>标题 · 作者 · 正文</span>}</label>
       <div className={s.headerActions}><span className={s.headerMotto}>诗有千年，读来如新</span><button className={s.settingsButton} onClick={() => setSettingsOpen(true)} aria-label="阅读设置"><Icon name="sliders"/><span>阅读设置</span></button></div>
     </header>
     <div className={`${s.workspace} ${route.workId ? s.hasSelection : ''}`}>
